@@ -63,13 +63,13 @@ void CodeEditor::keyPressEvent(QKeyEvent *event)
         {
             if (event->key() == Qt::Key_Plus || event->key() == Qt::Key_Equal)
             {
-                zoomIn(5);
+                zoomIn(2);
                 return;
             }
 
             if (event->key() == Qt::Key_Minus)
             {
-                zoomOut(5);
+                zoomOut(2);
                 return;
             }
         }

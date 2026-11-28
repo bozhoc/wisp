@@ -10,8 +10,18 @@ A lightweight text editor written in C++ with Qt 6
 - Open folders and browse their files in the side panel
 - Auto-indent, bracket and quote auto-closing
 - Zoom in and out (Ctrl +/-)
-- Generic syntax highlighting: generic keyword, type, string and number coloring. not language aware
-- Dark theme: defined in `style.css` in the project root. Rebuild after editing the file.
+- Dark theme
+- Generic syntax highlighting (keywords, types, strings, numbers, comments). Not language-aware yet.
+
+## Theming
+
+Wisp ships with a built-in dark theme. To use your own, create a file named `style.css` in the config folder below and restart Wisp. Changes apply on the next start.
+
+| Platform | Config folder                        |
+| -------- | ------------------------------------ |
+| Linux    | `~/.config/wisp`                     |
+| macOS    | `~/Library/Preferences/wisp`         |
+| Windows  | `C:\Users\<user>\AppData\Local\wisp` |
 
 ## Requirements
 

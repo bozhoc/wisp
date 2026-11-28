@@ -49,9 +49,15 @@ Highlighter::Highlighter(QTextDocument *parent) : QSyntaxHighlighter(parent)
     rules.append(number_rule);
 
     Rule strings_rule;
-    strings_rule.pattern = QRegularExpression("\"[^\"]*\"");
+    strings_rule.pattern = QRegularExpression(R"re("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)re");
     strings_rule.format.setForeground(QColor("#A6D6A8"));
     rules.append(strings_rule);
+
+    Rule comment_rule;
+    comment_rule.pattern = QRegularExpression("(?<!:)//.*");
+    comment_rule.format.setForeground(QColor("#858D9B"));
+    comment_format.setForeground(QColor("#858D9B"));
+    rules.append(comment_rule);
 }
 
 void Highlighter::highlightBlock(const QString &text)
@@ -64,5 +70,24 @@ void Highlighter::highlightBlock(const QString &text)
             QRegularExpressionMatch match = iterator.next();
             setFormat(match.capturedStart(), match.capturedLength(), rule.format);
         }
+    }
+
+    setCurrentBlockState(0);
+
+    int start = (previousBlockState() == 1) ? 0 : text.indexOf("/*");
+    while (start >= 0)
+    {
+        int end = text.indexOf("*/", start);
+        int length;
+        if (end == -1)
+        {
+            setCurrentBlockState(1);
+            length = text.length() - start;
+        }
+        else
+            length = end - start + 2;
+
+        setFormat(start, length, comment_format);
+        start = text.indexOf("/*", start + length);
     }
 }

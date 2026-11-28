@@ -1,115 +1,280 @@
 /* ==========================================================
-   WISP THEME (dark)
-   editor #16181D < sidebar #1C1F26 < window chrome #242832
-   Accent: #C4A1E8
+   WISP DEFAULT THEME (dark)
+
+   HOW TO CHANGE COLORS
+   Qt stylesheets have no variables, so every color is written
+   out where it is used. To recolor the app, Find & Replace
+   (Ctrl+H in VS Code) one hex code from the list below with
+   your own, then save. Each hex code is one color role.
+
+   #2B2D30  Background        window, menus, sidebar
+   #1E1F22  Editor            text area, input boxes
+   #35373C  Hover             hovered menu titles, rows, buttons
+   #3A3350  Selection         selected sidebar row, menu entry
+   #41365A  Editor selection  selected text in the editor
+   #393B40  Border            lines between areas
+   #4A4D53  Scrollbar         scrollbar handle
+   #DFE1E5  Text              normal text
+   #868A91  Muted             panel titles, status bar, inactive tabs
+   #C4A1E8  Accent            focus outline, active tab, dragged scrollbar
+   #FFFFFF  Selected text     text on top of a selection
    ========================================================== */
 
-/* Fallback for any widget not styled below (dialogs, tooltips) */
+
+/* ---------- Whole window ---------- */
+
+/* Default for every widget not styled below */
 QWidget {
-    background: #242832;
-    color: #D8DAE0;
+    background-color: #2B2D30;
+    color: #DFE1E5;
 }
 
-/* ---------- Top menu bar (File ...) ---------- */
 
-/* The bar itself */
+/* ---------- Menu bar and menus ---------- */
+
+/* The bar at the top (File ...) */
 QMenuBar {
-    background: #242832;
-    color: #D8DAE0;
+    background-color: #2B2D30;
+    border-bottom: 1px solid #393B40;
+    padding: 3px;
 }
 
-/* Menu title under the mouse or opened */
+/* One menu title; padding = its size */
+QMenuBar::item {
+    padding: 5px 9px;
+    border-radius: 4px;
+}
+
+/* Menu title under the mouse */
 QMenuBar::item:selected {
-    background: #343A4D;
+    background-color: #35373C;
+}
+
+/* The dropdown list */
+QMenu {
+    background-color: #2B2D30;
+    border: 1px solid #393B40;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 6px 24px;
+    border-radius: 4px;
+}
+
+/* Dropdown entry under the mouse */
+QMenu::item:selected {
+    background-color: #3A3350;
     color: #FFFFFF;
 }
 
-/* Dropdown list that opens from the menu bar */
-QMenu {
-    background: #2B303C;
-    color: #D8DAE0;
-    border: 1px solid #3F4659;
+/* Divider line between dropdown groups */
+QMenu::separator {
+    height: 1px;
+    background-color: #393B40;
+    margin: 5px 8px;
 }
 
-/* Hovered entry in the dropdown (accent color) */
-QMenu::item:selected {
-    background: #C4A1E8;
-    color: #16181D;
-}
 
 /* ---------- Sidebar (folder panel) ---------- */
 
-/* Sidebar title bar, shows the folder name */
+QDockWidget {
+    border: none;
+}
+
+/* Panel header showing the folder name */
 QDockWidget::title {
-    background: #2B303C;
-    color: #A9AEBB;
-    padding: 6px;
+    color: #868A91;
+    padding: 7px;
+    border-bottom: 1px solid #393B40;
 }
 
-/* Draggable divider between sidebar and editor */
-QMainWindow::separator {
-    background: #343A4D;
-    width: 2px;
-    height: 2px;
-}
-
-/* File list: background and text */
-QTreeView {
-    background: #1C1F26;
-    color: #B8BDC9;
+/* File list (also used by the Open/Save dialogs) */
+QTreeView,
+QTreeWidget,
+QListView,
+QListWidget {
+    background-color: #2B2D30;
     border: none;
-}
-
-/* Hovered file or folder */
-QTreeView::item:hover {
-    background: #262B36;
-}
-
-/* Selected file or folder */
-QTreeView::item:selected {
-    background: #C4A1E8;
-    color: #16181D;
-}
-
-/* ---------- Editor ---------- */
-
-/* Text area; darkest surface so code stands out.
-   selection-* is the highlight when you select text */
-QPlainTextEdit {
-    background: #16181D;
-    color: #D8DAE0;
-    border: none;
-    selection-background-color: #3F4A73;
+    outline: none;
+    padding: 3px;
+    selection-background-color: #3A3350;
     selection-color: #FFFFFF;
 }
 
+/* One row; padding = row height */
+QTreeView::item,
+QTreeWidget::item,
+QListView::item,
+QListWidget::item {
+    padding: 2px;
+}
+
+/* Row under the mouse */
+QTreeView::item:hover,
+QListView::item:hover {
+    background-color: #35373C;
+}
+
+/* Selected row */
+QTreeView::item:selected,
+QTreeWidget::item:selected,
+QListView::item:selected,
+QListWidget::item:selected {
+    background-color: #3A3350;
+    color: #FFFFFF;
+}
+
+QTreeView::branch:selected {
+  background-color: #3A3350;
+}
+
+
+/* ---------- Editor ---------- */
+
+/* The text area and the color of selected text */
+QPlainTextEdit,
+QTextEdit {
+    background-color: #1E1F22;
+    color: #DFE1E5;
+    border: none;
+    selection-background-color: #41365A;
+    selection-color: #FFFFFF;
+}
+
+
+/* ---------- Tabs (for when tabs are added) ---------- */
+
+QTabWidget::pane {
+    border: none;
+}
+
+/* Inactive tab */
+QTabBar::tab {
+    background-color: transparent;
+    color: #868A91;
+    padding: 8px 12px;
+    border-bottom: 2px solid transparent;
+}
+
+/* Active tab: underlined with the accent color */
+QTabBar::tab:selected {
+    color: #DFE1E5;
+    border-bottom: 2px solid #C4A1E8;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #35373C;
+}
+
+
+/* ---------- Text boxes and dropdowns (dialogs) ---------- */
+
+QLineEdit,
+QComboBox,
+QSpinBox,
+QDoubleSpinBox {
+    background-color: #1E1F22;
+    color: #DFE1E5;
+    border: 1px solid #393B40;
+    border-radius: 5px;
+    padding: 6px 8px;
+}
+
+/* Outline while typing in the box */
+QLineEdit:focus,
+QComboBox:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus {
+    border-color: #C4A1E8;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 22px;
+}
+
+/* The list that opens from a dropdown */
+QComboBox QAbstractItemView {
+    background-color: #2B2D30;
+    selection-background-color: #3A3350;
+    selection-color: #FFFFFF;
+    border: 1px solid #393B40;
+}
+
+
+/* ---------- Buttons (dialogs) ---------- */
+
+QPushButton {
+    background-color: #35373C;
+    color: #DFE1E5;
+    border: 1px solid #393B40;
+    border-radius: 5px;
+    padding: 6px 12px;
+}
+
+QPushButton:hover {
+    background-color: #3A3350;
+    border-color: #C4A1E8;
+}
+
+QPushButton:pressed {
+    background-color: #1E1F22;
+}
+
+
 /* ---------- Scrollbars ---------- */
 
-/* Scrollbar tracks (the groove) */
+/* Track: transparent, so only the handle shows. width/height = thickness */
 QScrollBar:vertical {
-    background: #16181D;
-    width: 12px;
+    background: transparent;
+    width: 9px;
 }
+
 QScrollBar:horizontal {
-    background: #16181D;
-    height: 12px;
+    background: transparent;
+    height: 9px;
 }
 
-/* The draggable part of the scrollbar */
+/* The draggable handle */
 QScrollBar::handle {
-    background: #3F4659;
+    background-color: #4A4D53;
     border-radius: 4px;
-    min-height: 24px;
-    min-width: 24px;
+    min-height: 25px;
+    min-width: 25px;
 }
 
-/* Handle under the mouse (accent color) */
 QScrollBar::handle:hover {
-    background: #C4A1E8;
+    background-color: #868A91;
 }
 
-/* Hides the arrow buttons at the scrollbar ends */
-QScrollBar::add-line, QScrollBar::sub-line {
+/* Handle while being dragged */
+QScrollBar::handle:pressed {
+    background-color: #C4A1E8;
+}
+
+/* Hides the arrow buttons at the ends */
+QScrollBar::add-line,
+QScrollBar::sub-line,
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: transparent;
     width: 0;
     height: 0;
+}
+
+
+/* ---------- Status bar and tooltips ---------- */
+
+QStatusBar {
+    background-color: #2B2D30;
+    color: #868A91;
+    border-top: 1px solid #393B40;
+}
+
+QToolTip {
+    background-color: #35373C;
+    color: #DFE1E5;
+    border: 1px solid #393B40;
+    padding: 5px;
 }

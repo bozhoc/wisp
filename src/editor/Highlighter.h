@@ -3,6 +3,7 @@
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
 #include <QRegularExpressionMatchIterator>
+#include <QTextCharFormat>
 
 class Highlighter : public QSyntaxHighlighter
 {
@@ -16,6 +17,7 @@ private:
         QTextCharFormat format;
     };
     QList<Rule> rules;
+    QTextCharFormat comment_format;
 
 protected:
     void highlightBlock(const QString &text) override;

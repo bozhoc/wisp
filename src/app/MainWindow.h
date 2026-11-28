@@ -11,6 +11,7 @@
 #include <QDockWidget>
 #include <QFileSystemModel>
 #include <QTreeView>
+#include <QLabel>
 
 #include "../editor/CodeEditor.h"
 
@@ -35,9 +36,12 @@ private:
 
     bool ConfirmDiscard();
     void closeEvent(QCloseEvent *event) override;
+    
+    void UpdateCursorLabel();
 
     CodeEditor editor;
     QString current_file;
+    QLabel cursor_label;
 
     QFileSystemModel filesys_model;
     QDockWidget folder_dock;

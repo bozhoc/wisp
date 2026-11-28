@@ -32,6 +32,11 @@ MainWindow::MainWindow()
     save_file_as->setShortcut(QKeySequence::SaveAs);
     connect(save_file_as, &QAction::triggered, this, &MainWindow::SaveFileAs);
 
+    menuBar()->setCornerWidget(&cursor_label, Qt::TopRightCorner);
+    cursor_label.setMinimumWidth(150);
+    cursor_label.setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    connect(&editor, &QPlainTextEdit::cursorPositionChanged, this, &MainWindow::UpdateCursorLabel);
+
     file_tree.setModel(&filesys_model);
     file_tree.setHeaderHidden(true);
 
@@ -49,6 +54,7 @@ MainWindow::MainWindow()
     connect(editor.document(), &QTextDocument::modificationChanged, this, &MainWindow::UpdateTitle);
 
     setCentralWidget(&editor);
+    UpdateCursorLabel();
 }
 
 void MainWindow::UpdateTitle()
@@ -64,6 +70,12 @@ void MainWindow::UpdateTitle()
         message += " *";
 
     setWindowTitle(message);
+}
+
+void MainWindow::UpdateCursorLabel()
+{
+    QTextCursor cursor = editor.textCursor();
+    cursor_label.setText(QString("Ln %1 Col %2").arg(cursor.blockNumber() + 1).arg(cursor.columnNumber() + 1));
 }
 
 void MainWindow::SetCurrentPath(const QString &path)
@@ -82,29 +94,26 @@ bool MainWindow::ConfirmDiscard()
         QMessageBox::question(this, "Unsaved changes", "Save your changes?",
                               QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel);
 
-    switch (answer)
+    if (answer == QMessageBox::Save)
     {
-    case QMessageBox::Save:
         SaveFile();
         return !editor.document()->isModified();
-    case QMessageBox::Discard:
-        return true;
-    default:
-        return false;
     }
+    else if (answer == QMessageBox::Discard)
+        return true;
+    else
+        return false;
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
-    if (ConfirmDiscard())
-        event->accept();
-    else
-        event->ignore();
+    ConfirmDiscard() ? event->accept() : event->ignore();
 }
 
 void MainWindow::LoadFile(const QString &path)
 {
     QFile file(path);
+
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
         QMessageBox::warning(this, "Error", "Could not open file.");
